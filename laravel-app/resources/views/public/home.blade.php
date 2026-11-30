@@ -2,6 +2,8 @@
 @section('content')
     <h1>Halcon Order Tracking</h1>
     <form method="GET" action="{{ route('home') }}">
+        <p>Enter both numbers from your invoice to check your delivery.</p>
+        <label>Customer number <input name="customer_number" value="{{ request('customer_number') }}" required></label>
         <label>Invoice number <input name="invoice_number" value="{{ request('invoice_number') }}" required>
         </label>
         <button>Search</button>
@@ -20,7 +22,7 @@
             @else<p>Process: {{ $order->process_name ?: $order->status }}</p>
                 <p>Date: {{ $order->process_date ? $order->process_date->format('Y-m-d H:i') : 'Not specified' }}</p>
             @endif
-        @else<p>Invoice not found.</p>
+        @else<p>No order matches both numbers.</p>
         @endif
     @endif
 @endsection

@@ -14,10 +14,13 @@
                 <td>{{ $order->customer->name }}</td>
                 <td>{{ $order->deleted_at }}</td>
                 <td>
-                <form method="POST" action="{{ route('orders.restore',$order->id) }}">
+                @can('edit-orders')
+<a href="{{ route('orders.archived.edit',$order->id) }}">Edit</a>
+<form method="POST" action="{{ route('orders.restore',$order->id) }}">
                     @csrf
                     <button>Restore</button>
                 </form>
+@else View only @endcan
             </td>
         </tr>
     @endforeach

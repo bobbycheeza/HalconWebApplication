@@ -11,12 +11,11 @@ Route::post('/logout', 'AuthController@logout')
     ->middleware('auth')
     ->name('logout');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth','can:staff'])->group(function () {
 
     Route::get('/dashboard', 'DashboardController@index')
         ->name('dashboard');
 
-    // Only administrators can manage users
     Route::resource('users', 'UserController')
         ->except(['show', 'destroy'])
         ->middleware('can:manage-users');
@@ -27,5 +26,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/orders/archived/{id}/restore', 'OrderController@restore')
         ->name('orders.restore');
 
-    Route::resource('orders', 'OrderController');
+    Route::get('/orders/archived/{id}/edit', 'OrderController@editArchived')->name('orders.archived.edit');
+    Route::put('/orders/archived/{id}', 'OrderController@updateArchived')->name('orders.archived.update');
+    Route::resource('orders','OrderController')->only(['create','store'])->middleware('can:create-orders');
+    Route::resource('orders','OrderController')->only(['destroy'])->middleware('can:edit-orders');
+    Route::resource('orders','OrderController')->only(['edit','update']);
+    Route::resource('orders','OrderController')->only(['index','show']);
 });

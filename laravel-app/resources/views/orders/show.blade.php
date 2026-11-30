@@ -2,7 +2,14 @@
 @section('content')
     <h1>Order {{ $order->invoice_number }}</h1>
     <p>Customer: {{ $order->customer->name }}</p>
-    <p>Status: {{ $order->status }}</p>
+    <p>Customer number: {{ $order->customer->customer_number }}</p>
+<p>Order date: {{ $order->created_at }}</p>
+<p>Delivery address: {{ $order->delivery_address ?: 'Not recorded' }}</p>
+<h2>Fiscal information</h2>
+@foreach(['tax_id'=>'RFC','fiscal_name'=>'Fiscal name','fiscal_address'=>'Fiscal address','fiscal_regime'=>'Fiscal regime','fiscal_zip_code'=>'Postal code'] as $field=>$label)
+<p>{{ $label }}: {{ $order->customer->$field ?: 'Not recorded' }}</p>
+@endforeach
+<p>Status: {{ $order->status }}</p>
     <p>Process: {{ $order->process_name }}</p>
     <p>Process date: {{ $order->process_date }}</p>
     <p>Notes: {{ $order->notes }}</p>
@@ -20,6 +27,6 @@
     @empty<p>No photos</p>
     @endforelse
     <p>
-    <a href="{{ route('orders.edit',$order) }}">Edit</a>
+    @if(Gate::allows('edit-orders') || (Gate::allows('workflow') && (auth()->user()->role->name==='Warehouse' ? in_array($order->status,['Ordered','In Process']) : in_array($order->status,['In Route','Delivered']))))<a href="{{ route('orders.edit',$order) }}">Edit</a>@endif
 </p>
 @endsection

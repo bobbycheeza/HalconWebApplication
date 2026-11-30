@@ -3,21 +3,21 @@
 @section('content')
     <h1>Dashboard</h1>
 
-    <p>Welcome, {{ auth()->user()->name }}.</p>
+    <p>Welcome, {{ auth()->user()->name }}. Role: {{ auth()->user()->role->name }}.</p>
 
-    <ul>
+    <div class="filters">
         @can('manage-users')
-            <li>
+            <section style="padding:20px;background:#eef3f7;border-radius:8px;flex:1">
                 <a href="{{ route('users.index') }}">Manage users</a>
-            </li>
+            </section>
         @endcan
 
-        <li>
+        <section style="padding:20px;background:#eef3f7;border-radius:8px;flex:1">
             <a href="{{ route('orders.index') }}">Manage orders</a>
-        </li>
+        </section>
 
-        <li>
+        <section style="padding:20px;background:#eef3f7;border-radius:8px;flex:1">
             <a href="{{ route('orders.archived') }}">Archived orders</a>
-        </li>
-    </ul>
+        </section>
+    </div>
 @endsection
